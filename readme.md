@@ -1,4 +1,4 @@
-<img src="addon/icons/icon.svg" alt="Streamline Highlight Popup logo" width="96">
+![Streamline Highlight Popup: highlight or underline in any colour, with one click](assets/social-preview.png)
 
 # Streamline Highlight Popup
 
