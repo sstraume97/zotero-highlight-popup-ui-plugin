@@ -1,6 +1,7 @@
 ![Streamline Highlight Popup: highlight or underline in any colour, with one click](assets/social-preview-avrundet.png)
 
-[![Zotero Plugins grade](https://zoteroplugins.org/badge/zotero-highlight-popup-ui-plugin.svg)](https://zoteroplugins.org/p/zotero-highlight-popup-ui-plugin)
+[![Zotero Plugins grade](https://zoteroplugins.org/badge/zotero-highlight-popup-ui-plugin.svg)](https://zoteroplugins.org/p/zotero-highlight-popup-ui-plugin) ![GitHub License](https://img.shields.io/github/license/sstraume97/zotero-highlight-popup-ui-plugin) ![GitHub Release Date](https://img.shields.io/github/release-date/sstraume97/zotero-highlight-popup-ui-plugin) [![Made with Claude](https://img.shields.io/badge/Made_with-Claude-D97756?logo=anthropic)](https://claude.ai) ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/sstraume97/zotero-highlight-popup-ui-plugin/total)
+
 
 # Streamline Highlight Popup
 
