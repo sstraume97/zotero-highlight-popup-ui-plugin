@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Kilde for social-preview.png (1280x640). Popupen følger Alt 4 i tablet-størrelse
+     i addon/bootstrap.js, tegnet i dobbel skala.
+     Lag bildet på nytt: åpne filen i Edge eller Chrome med vinduet satt til
+     1280x640 (utviklerverktøy, 100 % skala) og ta skjermbilde av siden. -->
+<html lang="en"><head><meta charset="utf-8"><title>Social preview</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:640px;overflow:hidden}
+body{background:#deeff5;color:#14292d;font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;position:relative}
+h1{position:absolute;top:66px;left:0;width:100%;display:flex;align-items:center;justify-content:center;gap:26px;font-size:76px;font-weight:700;letter-spacing:-.025em;line-height:1.2;white-space:nowrap}
+h1 img{width:88px;height:88px}
+.sel{background:#a5cbf3;padding:2px 5px 12px;line-height:1;display:inline-block;margin:0 -5px}
+.popup{position:absolute;top:204px;background:#f9f9f9;border-radius:14px;padding:26px 28px;display:grid;gap:20px;
+ box-shadow:0 0 0 1px rgba(0,0,0,.12),0 18px 44px rgba(20,60,70,.24)}
+.popup::before{content:"";position:absolute;left:var(--ax);top:-14px;width:30px;height:30px;margin-left:-15px;background:#f9f9f9;transform:rotate(45deg);border-radius:4px 0 0 0}
+.row{display:flex;gap:20px;position:relative}
+.sw{width:80px;height:80px;border-radius:16px;display:flex;align-items:center;justify-content:center;border:2px solid rgba(0,0,0,.13)}
+.sw svg{width:48px;height:48px;fill:currentColor}
+.h .sw{background:var(--c);color:#fff}
+.u .sw{background:#fff;color:var(--c);border-color:rgba(0,0,0,.2)}
+.cur{position:absolute;width:46px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+p{position:absolute;left:0;width:100%;text-align:center}
+.tag{top:488px;font-size:42px;font-weight:600;letter-spacing:-.01em}
+.tag .a{background:rgba(255,212,0,.62);padding:0 6px 3px;margin:0 -2px}
+.tag .b{border-bottom:5px solid #ff6666;padding-bottom:0}
+.sub{top:558px;font-size:26px;color:#2b5d61}
+</style></head><body>
+<h1><img src="../addon/icons/icon.svg" alt=""><span>Streamline <span class="sel">Highlight</span> Popup</span></h1>
+<div class="popup"><div class="row h"></div><div class="row u"></div></div>
+<svg class="cur" viewBox="0 0 24 32"><path d="M2 2v23l6-5.4 4 9.4 4.4-1.9-4-9.1H20.500z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+<p class="tag"><span class="a">Highlight</span> or <span class="b">underline</span> in any colour, with one click</p>
+<p class="sub">A plugin for the Zotero reader</p>
+<script>
+const C=['#ffd400','#ff6666','#5fb236','#2ea8e5','#a28ae5','#e56eee','#f19837','#aaaaaa'];
+const H='M2,2L14,2L14,14L2,14L2,2ZM1,1L15,1L15,15L1,15L1,1ZM13,13L8.75,3L7.25,3L3,13L4.63,13L5.905,10L10.095,10L11.37,13L13,13ZM8,5.07L6.33,9L9.67,9L8,5.07Z';
+const U='M13,13L8.75,3L7.25,3L3,13L4.63,13L5.905,10L10.095,10L11.37,13L13,13ZM8,5.07L6.33,9L9.67,9L8,5.07ZM15,15L15,14L1,14L1,15L15,15Z';
+for(const [s,d] of [['.h',H],['.u',U]])document.querySelector(s).innerHTML=C.map(c=>`<div class="sw" style="--c:${c}"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="${d}"/></svg></div>`).join('');
+const place=()=>{const s=document.querySelector('.sel').getBoundingClientRect(),p=document.querySelector('.popup');
+const l=(1280-p.offsetWidth)/2;p.style.left=l+'px';p.style.setProperty('--ax',s.left+s.width/2-l+'px');
+const y=document.querySelector('.h .sw').getBoundingClientRect(),k=document.querySelector('.cur');k.style.left=y.left+52+'px';k.style.top=y.top+48+'px';};
+place();document.fonts.ready.then(place);
+</script></body></html>
