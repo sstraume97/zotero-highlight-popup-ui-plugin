@@ -1,5 +1,7 @@
 ![Streamline Highlight Popup: highlight or underline in any colour, with one click](assets/social-preview.png)
 
+[![Zotero Plugins grade](https://zoteroplugins.org/badge/zotero-highlight-popup-ui-plugin.svg)](https://zoteroplugins.org/p/zotero-highlight-popup-ui-plugin)
+
 # Streamline Highlight Popup
 
 A small Zotero plugin that merges **colour** and **style** into a single click in the reader's text selection popup.
