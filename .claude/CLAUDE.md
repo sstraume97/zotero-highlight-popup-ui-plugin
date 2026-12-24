@@ -50,8 +50,8 @@ Kilde: `chrome/content/zotero/preferences/preferences.js` (`_loadPane`, `_initIm
 
 ### Manifest
 
-- `applications.zotero.update_url` er påkrevd. Uten den gir Zotero den misvisende feilen «kan være inkompatibel med denne versjonen».
-- `strict_max_version` må dekke installert hovedversjon, f.eks. `"10.0.*"` for Zotero 10.
+- `applications.zotero.update_url` er påkrevd. Uten den gir Zotero den misvisende feilen «kan være inkompatibel med denne versjonen». Den peker på `releases/latest/download/updates.json`, som release-workflowen lager med `scripts/make-updates.js`.
+- `strict_max_version` må dekke installert hovedversjon, f.eks. `"11.*"` for Zotero 11 (anbefalt i https://www.zotero.org/support/dev/zotero_11_for_developers).
 
 ### Leseren (`renderTextSelectionPopup`)
 

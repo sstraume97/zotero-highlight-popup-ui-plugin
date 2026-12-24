@@ -38,7 +38,7 @@ Download the `.xpi` from **[releases](https://github.com/sstraume97/zotero-highl
 
 Configure it under **Edit → Settings → Highlight Popup**. The plugin is available in English and Norwegian (Bokmål) and follows Zotero’s language by default; you can also choose the language in the settings.
 
-Requires Zotero 7 or later. Built and tested on Zotero 10.
+Requires Zotero 7 or later. Tested on Zotero 10 and 11.
 
 ## Background
 

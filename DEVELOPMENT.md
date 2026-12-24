@@ -32,10 +32,11 @@ Notert her fordi hvert av disse punktene kostet en feilsøkingsrunde:
 
 - **`update_url` er påkrevd i manifest.json.** Uten feltet nekter Zotero å
   installere, med den misvisende meldingen «kan være inkompatibel med denne
-  versjonen». Verdien kan peke på en adresse som ikke finnes når man ikke
-  distribuerer via oppdateringsserver.
-- **`strict_max_version` må matche installert major.** For Zotero 10:
-  `"10.0.*"`. Verken `"*"` eller `"10.*"` godtas.
+  versjonen». Adressen peker på `updates.json` i nyeste GitHub-release, se
+  «Release» under.
+- **`strict_max_version` må dekke installert hovedversjon.** For Zotero 11:
+  `"11.*"`, som Zotero selv anbefaler. Ikke oppgi en høyere versjon enn den
+  som er testet.
 - **`prefs.xhtml` er et XUL-*fragment*.** Ingen `<?xml?>`, `<!DOCTYPE>`
   eller `<html>/<body>` – det gir «XML or text declaration not at start of
   entity» og et panel som ikke åpner seg.
@@ -102,4 +103,10 @@ Releaser bygges automatisk av [`.github/workflows/release.yml`](.github/workflow
 
 Versjonering følger [SemVer](https://semver.org/): `MAJOR.MINOR.PATCH`. Øk PATCH for feilrettinger, MINOR for ny funksjonalitet (f.eks. et nytt design-alternativ) og MAJOR for endringer som bryter eksisterende oppførsel. Hvert bygg som deles for testing får nytt versjonsnummer.
 
-Workflowen sjekker først at versjonen i manifestet er gyldig SemVer og at taggen er nøyaktig `v` + versjonen (`0.8.0` → `v0.8.0`), syntakssjekker `bootstrap.js`, bygger `streamline-highlight-popup-v0.8.0.xpi` og lager en GitHub-release med filen og automatisk genererte release notes. Stemmer ikke versjonene, stopper den før noe publiseres.
+Workflowen sjekker først at versjonen i manifestet er gyldig SemVer og at taggen er nøyaktig `v` + versjonen (`0.8.0` → `v0.8.0`), syntakssjekker `bootstrap.js`, bygger `streamline-highlight-popup-v0.8.0.xpi` og lager en GitHub-release med XPI-en, `updates.json` og automatisk genererte release notes. Stemmer ikke versjonene, stopper den før noe publiseres.
+
+### Automatiske oppdateringer
+
+`update_url` i manifestet peker på `releases/latest/download/updates.json`. Workflowen lager filen med [`scripts/make-updates.js`](scripts/make-updates.js), som henter versjon og versjonsgrenser fra manifestet og legger ved SHA-256 av XPI-en. Lages en release for hånd, må `updates.json` lastes opp sammen med XPI-en. Forhåndsutgivelser regnes ikke som «latest» og sendes ikke ut til brukerne.
+
+Versjon 0.8.0 og eldre har en `update_url` som ikke finnes. De må oppdateres manuelt én gang.
