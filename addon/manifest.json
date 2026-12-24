@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Streamline Highlight Popup",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Merges colour and style into a single click in Zotero’s text selection popup: one row of colours for highlights and one for underlines. Settings in English and Norwegian.",
   "author": "Sondre",
   "icons": {
@@ -13,7 +13,7 @@
       "id": "streamline-highlight-popup@sondre.local",
       "update_url": "https://example.invalid/streamline-highlight-popup/updates.json",
       "strict_min_version": "7.0",
-      "strict_max_version": "10.0.*"
+      "strict_max_version": "11.0.*"
     }
   }
 }
