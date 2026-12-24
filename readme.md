@@ -1,4 +1,4 @@
-![Streamline Highlight Popup: highlight or underline in any colour, with one click](assets/social-preview.png)
+![Streamline Highlight Popup: highlight or underline in any colour, with one click](assets/social-preview-avrundet.png)
 
 [![Zotero Plugins grade](https://zoteroplugins.org/badge/zotero-highlight-popup-ui-plugin.svg)](https://zoteroplugins.org/p/zotero-highlight-popup-ui-plugin)
 
