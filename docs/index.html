@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streamline Highlight Popup for Zotero</title>
+<meta name="description" content="A small Zotero plugin that lets you highlight or underline in any colour with one click. Try the popup in your browser.">
+<meta property="og:title" content="Streamline Highlight Popup">
+<meta property="og:description" content="Highlight or underline in any colour, with one click. A plugin for the Zotero reader.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sstraume97.github.io/zotero-highlight-popup-ui-plugin/">
+<meta property="og:image" content="https://raw.githubusercontent.com/sstraume97/zotero-highlight-popup-ui-plugin/main/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top wrap">
+  <span class="brand"><img src="icon.svg" alt="" width="36" height="36">Streamline Highlight Popup</span>
+  <a href="https://github.com/sstraume97/zotero-highlight-popup-ui-plugin">GitHub</a>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="intro">
+      <h1>Highlight or underline, with one click</h1>
+      <p class="lead">A small plugin for the Zotero reader. Pick colour and style together, instead of setting them one at a time.</p>
+      <p class="actions">
+        <a class="button" href="https://github.com/sstraume97/zotero-highlight-popup-ui-plugin/releases/latest">Download the plugin</a>
+        <a href="#install">How to install</a>
+      </p>
+      <p class="note">For Zotero 7 or later. Tested on Zotero 10 and 11. <a href="https://github.com/sstraume97/zotero-highlight-popup-ui-plugin/releases">What’s new</a></p>
+      <a class="badge" href="https://zoteroplugins.org/p/zotero-highlight-popup-ui-plugin"><img src="https://zoteroplugins.org/badge/zotero-highlight-popup-ui-plugin.svg" alt="Zotero Plugins grade" height="24"></a>
+    </div>
+
+    <div class="demo">
+      <div class="paper" id="paper">
+        <div id="text">
+          <h2>On reading with a pen</h2>
+          <p>Marking a text is a way of thinking with it. <span id="first">A highlight says that a passage matters.</span> An underline can say something else: that a term is defined here, that a claim needs checking, or that you disagree.</p>
+          <p>The two only stay useful if they stay apart. When every mark looks the same, the page remembers that you were there, but not what you thought.</p>
+        </div>
+        <div id="popup" class="popup" role="group" aria-label="Annotate the selected text" hidden></div>
+      </div>
+      <p class="hint" id="hint" role="status">Choose a colour, or select any other text on the page above.</p>
+      <form class="controls" id="controls">
+        <fieldset>
+          <legend>Design</legend>
+          <label><input type="radio" name="style" value="alt1"><span>Solid</span></label>
+          <label><input type="radio" name="style" value="alt2" checked><span>Light (default)</span></label>
+          <label><input type="radio" name="style" value="alt3"><span>Plain</span></label>
+          <label><input type="radio" name="style" value="alt4"><span>Mixed</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Button size</legend>
+          <label><input type="radio" name="size" value="normal" checked><span>Normal</span></label>
+          <label><input type="radio" name="size" value="tablet"><span>Tablet</span></label>
+        </fieldset>
+        <button type="button" id="reset">Start over</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="compare">
+    <div class="wrap">
+      <h2>One decision instead of two</h2>
+      <div class="pair">
+        <figure>
+          <div class="stage" role="img" aria-label="Zotero's built-in popup: a row of eight colours above a switch between highlight and underline">
+            <div class="popup still builtin" id="builtin"></div>
+          </div>
+          <figcaption><strong>Built in.</strong> Colour in one row, style in another. It is easy to pick the right colour and miss that the style is still set to whatever you used last.</figcaption>
+        </figure>
+        <figure>
+          <div class="stage" role="img" aria-label="The plugin's popup: a row of eight highlight buttons above a row of eight underline buttons">
+            <div class="popup still" id="after"></div>
+          </div>
+          <figcaption><strong>With the plugin.</strong> The top row highlights and the bottom row underlines, with the same eight colours in the same order.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap install" id="install">
+    <h2>Install</h2>
+    <ol>
+      <li>Download the <code>.xpi</code> file from the <a href="https://github.com/sstraume97/zotero-highlight-popup-ui-plugin/releases/latest">latest release</a>. In Firefox, right-click the file and choose <b>Save Link As</b>, so that Firefox doesn’t try to install it itself.</li>
+      <li>In Zotero, open <b>Tools → Add-ons</b>. Click the gear icon and choose <b>Install Add-on From File</b>.</li>
+      <li>Select some text in a PDF. If a document was already open, close its tab and open it again.</li>
+    </ol>
+    <p>Choose design, button size and language under <b>Edit → Settings → Highlight Popup</b> (on a Mac: <b>Zotero → Settings</b>). The plugin is available in English and Norwegian (Bokmål).</p>
+    <p>Do you have version 0.8.0 or earlier? Install the latest version by hand once. After that, Zotero can find new versions itself.</p>
+  </section>
+
+  <section class="wrap know">
+    <h2>Before you install</h2>
+    <p>This is a small personal project, so expect some bugs. The plugin only changes the popup. Zotero still creates the annotations itself, just as if you had used its own buttons.</p>
+    <p>It depends on internal parts of Zotero’s reader that can change without notice. If a Zotero update breaks the popup, please <a href="https://github.com/sstraume97/zotero-highlight-popup-ui-plugin/issues/new/choose">report it</a>.</p>
+    <p>The code was written with Claude, Anthropic’s AI assistant, from the author’s design sketches and testing. The idea began as <a href="https://forums.zotero.org/discussion/133371/ui-suggestion-streamline-the-highlight-color-style-popup-in-the-pdf-reader">a suggestion on the Zotero forums</a>.</p>
+  </section>
+
+  <section class="wrap know">
+    <h2>Privacy</h2>
+    <p>The plugin collects no data and sends nothing anywhere. Zotero itself checks GitHub for new versions of the plugin.</p>
+  </section>
+
+  <section class="wrap know">
+    <h2>Help out, or take over</h2>
+    <p>Bug reports and pull requests are welcome on <a href="https://github.com/sstraume97/zotero-highlight-popup-ui-plugin">GitHub</a>, though time to maintain the plugin is limited.</p>
+    <p>If you know Zotero plugin development well, you are welcome to fork the project, rebuild it or take it over. Please <a href="https://github.com/sstraume97/zotero-highlight-popup-ui-plugin/issues/new/choose">say so</a>, so that people can be pointed to your version.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div>
+    <p>Made by <a href="https://sondrestraume.wordpress.com/">Sondre Bogen-Straume</a></p>
+    <p>An independent plugin, not affiliated with or endorsed by Zotero.</p>
+  </div>
+  <nav aria-label="Project">
+    <a href="https://github.com/sstraume97/zotero-highlight-popup-ui-plugin">Source code</a>
+    <a href="https://github.com/sstraume97/zotero-highlight-popup-ui-plugin/blob/main/LICENSE">Licence (MIT)</a>
+  </nav>
+  <nav aria-label="Sondre Bogen-Straume">
+    <a href="https://sondrestraume.wordpress.com/">Website</a>
+    <a href="https://www.linkedin.com/in/sondre-bogen-straume/" rel="me">LinkedIn</a>
+    <a href="https://www.facebook.com/sstraume97/" rel="me">Facebook</a>
+  </nav>
+</footer>
+<script src="demo.js"></script>
+</body>
+</html>

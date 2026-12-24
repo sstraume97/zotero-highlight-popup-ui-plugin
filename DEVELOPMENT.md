@@ -88,6 +88,10 @@ Pluginen er på engelsk og norsk bokmål. Tekstene ligger i `STRINGS` i `addon/b
 
 `addon/prefs.xhtml` har engelske standardtekster. `onPrefsLoad()` i `bootstrap.js` bytter dem til valgt språk når panelet lastes, og på nytt når språkvalget endres. Nye tekster må legges inn for begge språk, og elementer i innstillingspanelet trenger en `id` som er oppført i `PREFS_TEXT` eller `PREFS_ITEM_LABELS`.
 
+## Nettside
+
+Nettsiden ligger i `docs/` og publiseres med GitHub Pages fra `main`. Den har ingen byggesteg. Popupen på siden er en etterligning: endres farger, ikoner, mål eller design i `addon/bootstrap.js`, må `docs/demo.js` og `docs/style.css` oppdateres tilsvarende.
+
 ## Release
 
 Releaser bygges automatisk av [`.github/workflows/release.yml`](.github/workflows/release.yml) når en tag som begynner med `v` pushes:

@@ -6,6 +6,8 @@
 
 A small Zotero plugin that merges **colour** and **style** into a single click in the reader's text selection popup.
 
+**[Try the popup in your browser](https://sstraume97.github.io/zotero-highlight-popup-ui-plugin/)**
+
 Zotero's built-in popup puts the eight annotation colours in one row and the highlight/underline toggle in another. If you switch between highlighting and underlining depending on context, that split makes it easy to pick the right colour but leave the style toggle on whatever it was last set to — you notice only after the annotation is created.
 
 This plugin replaces those two rows with **one row per style**: the top row creates highlights, the bottom row creates underlines, both with the same eight colours in the same order. Colour and style become a single decision.
@@ -61,7 +63,7 @@ If you're from the Zotero team and want to take the idea further, please do — 
 
 Bug reports and pull requests are welcome — though be aware that my capacity to maintain this is limited.
 
-- **[Report bugs here](Issue-url)**
+- **[Report bugs here](https://github.com/sstraume97/zotero-highlight-popup-ui-plugin/issues/new/choose)**
 <br/><br/>
 
 > [!NOTE]
